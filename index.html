@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>FaceAttend Pro | Smart Attendance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-logo">F</div><div><b>FaceAttend <span>Pro</span></b><small>SMART ATTENDANCE</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-page="employees"><span>♙</span> Employees</button>
+      <button class="nav-item" data-page="attendance"><span>◷</span> Attendance</button>
+      <button class="nav-item" data-page="reports"><span>▤</span> Reports</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="demo-label"><i></i><div><b>Demo workspace</b><small>Saved on this device</small></div></div>
+      <div class="user-card"><div class="avatar">AD</div><div><b>Admin</b><small>Administrator</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="crumb">Workspace <span>/</span> <b id="crumbName">Dashboard</b></div>
+      <div class="top-right"><span id="todayText"></span><div class="avatar">AD</div></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="page-head">
+        <div><p class="kicker">OFFICE OVERVIEW</p><h1>Welcome back, Admin <span>✦</span></h1><p class="muted">Here is your team's attendance summary for today.</p></div>
+        <button class="primary-btn" id="quickMark">＋ Mark attendance</button>
+      </div>
+      <div class="stats">
+        <article class="stat"><div class="stat-title">Total employees <b class="icon purple">♙</b></div><strong id="totalEmployees">0</strong><small>Registered employees</small></article>
+        <article class="stat"><div class="stat-title">Present today <b class="icon green">✓</b></div><strong id="presentToday">0</strong><small id="presentPercent">0% of your team</small></article>
+        <article class="stat"><div class="stat-title">Late arrivals <b class="icon amber">◷</b></div><strong id="lateToday">0</strong><small>After your late threshold</small></article>
+        <article class="stat"><div class="stat-title">Absent today <b class="icon red">—</b></div><strong id="absentToday">0</strong><small>Not checked in yet</small></article>
+      </div>
+      <div class="columns">
+        <article class="panel">
+          <div class="panel-head"><div><h2>Today's attendance</h2><p>Latest employee check-ins</p></div><button class="link-btn" data-go="attendance">View all →</button></div>
+          <div class="table-scroll"><table><thead><tr><th>EMPLOYEE</th><th>CHECK IN</th><th>CHECK OUT</th><th>STATUS</th></tr></thead><tbody id="dashboardRows"></tbody></table></div>
+          <div class="empty hidden" id="dashboardEmpty">No attendance recorded today.</div>
+        </article>
+        <article class="panel quick-panel">
+          <div class="panel-head"><div><h2>Quick actions</h2><p>Manage your team</p></div></div>
+          <button class="quick-action" id="quickEmployee"><span class="quick-icon purple">＋</span><span><b>Add employee</b><small>Register a team member</small></span><em>→</em></button>
+          <button class="quick-action" id="quickCamera"><span class="quick-icon blue">◎</span><span><b>Camera preview</b><small>Check device camera access</small></span><em>→</em></button>
+          <button class="quick-action" id="quickExport"><span class="quick-icon green">↓</span><span><b>Export attendance</b><small>Download CSV report</small></span><em>→</em></button>
+          <div class="hint"><b>Good to know</b><p>This starter version stores demo records in this browser. Connect a secure backend before using it for real employee records.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-employees">
+      <div class="page-head"><div><p class="kicker">TEAM DIRECTORY</p><h1>Employees</h1><p class="muted">Add and manage your office employees.</p></div><button class="primary-btn" id="addEmployee">＋ Add employee</button></div>
+      <article class="panel">
+        <div class="toolbar"><input id="employeeSearch" class="search" placeholder="Search name, ID or department"><span id="employeeCount" class="count"></span></div>
+        <div class="table-scroll"><table><thead><tr><th>EMPLOYEE</th><th>ID</th><th>DEPARTMENT</th><th>SHIFT</th><th>STATUS</th><th></th></tr></thead><tbody id="employeeRows"></tbody></table></div>
+        <div class="empty hidden" id="employeeEmpty">No employees found. Add your first employee.</div>
+      </article>
+    </section>
+
+    <section class="page" id="page-attendance">
+      <div class="page-head"><div><p class="kicker">DAILY LOG</p><h1>Attendance</h1><p class="muted">Review employee check-in and check-out records.</p></div><button class="primary-btn" id="markAttendance">＋ Mark attendance</button></div>
+      <article class="panel">
+        <div class="toolbar"><input id="attendanceSearch" class="search" placeholder="Search employee"><input type="date" id="filterDate" class="date-field"><span id="attendanceCount" class="count"></span></div>
+        <div class="table-scroll"><table><thead><tr><th>DATE</th><th>EMPLOYEE</th><th>CHECK IN</th><th>CHECK OUT</th><th>HOURS</th><th>STATUS</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+        <div class="empty hidden" id="attendanceEmpty">No attendance records for this date.</div>
+      </article>
+    </section>
+
+    <section class="page" id="page-reports">
+      <div class="page-head"><div><p class="kicker">WORKFORCE INSIGHTS</p><h1>Reports</h1><p class="muted">A quick summary of recorded attendance.</p></div><button class="primary-btn" id="downloadReport">↓ Export CSV</button></div>
+      <div class="stats">
+        <article class="stat"><div class="stat-title">This month's records <b class="icon purple">▤</b></div><strong id="monthRecords">0</strong><small>Check-in records</small></article>
+        <article class="stat"><div class="stat-title">On-time <b class="icon green">✓</b></div><strong id="onTime">0</strong><small>Before late threshold</small></article>
+        <article class="stat"><div class="stat-title">Late <b class="icon amber">◷</b></div><strong id="monthLate">0</strong><small>At or after threshold</small></article>
+        <article class="stat"><div class="stat-title">Average hours <b class="icon blue">⌁</b></div><strong id="averageHours">0h</strong><small>Completed shifts</small></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h2>Attendance — last 7 days</h2><p>Daily check-in count</p></div></div><div class="chart" id="chart"></div></article>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-head"><div><p class="kicker">PREFERENCES</p><h1>Settings</h1><p class="muted">Configure your demo workspace.</p></div></div>
+      <article class="panel settings">
+        <h2>Office settings</h2><label>Office name<input id="officeName" value="My Office"></label>
+        <label>Late arrival threshold<input id="lateTime" type="time" value="09:15"></label>
+        <button class="primary-btn" id="saveSettings">Save settings</button>
+        <hr><h2>Demo data</h2><p class="muted">Remove all demo employees and attendance records from this browser.</p><button class="danger-btn" id="resetData">Reset demo data</button>
+      </article>
+      <p class="privacy-note"><b>Important:</b> This front-end starter does not perform facial recognition or liveness detection. The camera preview only tests camera permission. Real biometric attendance needs employee consent, a secure Python backend, database, access controls, retention/deletion rules, and a manual alternative.</p>
+    </section>
+    <footer>FaceAttend Pro <span>•</span> Front-end starter <span>•</span> <span id="year"></span></footer>
+  </main>
+</div>
+
+<div class="overlay hidden" id="overlay"><div class="modal"><div class="modal-head"><div><p class="kicker">FACEATTEND PRO</p><h2 id="modalTitle">Add employee</h2></div><button class="close" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
